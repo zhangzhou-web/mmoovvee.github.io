@@ -1,0 +1,134 @@
+<!--
+Wedding Delivery Page: "电影感黑金" 模板
+已替换为你提供的 Google Drive 直链，暂时使用示例缩略图。
+密码保持默认：wedding2025
+-->
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wedding Delivery — 张洲 Film</title>
+  <meta name="description" content="婚礼影片交付 — 电影感黑金风格。无广告、可下载。">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:#0b0b0b;color:#e9e6e2;padding:32px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:16px}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#d4af37,#b8860b);display:flex;align-items:center;justify-content:center;color:#0b0b0b;font-weight:700;box-shadow:0 4px 18px rgba(212,175,55,.18)}
+    h1{font-size:20px;letter-spacing:.6px}
+    .meta{font-size:13px;color:#cdbfa2}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.12));border:1px solid rgba(212,175,55,.08);padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center}
+    .thumb{width:120px;height:70px;border-radius:8px;background:#111;background-size:cover;background-position:center;flex:0 0 120px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+    .info{flex:1}
+    .title{font-weight:600;color:#f7f4f0}
+    .date{font-size:13px;color:#cdbfa2;margin-top:6px}
+    .actions{display:flex;flex-direction:column;gap:8px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid rgba(212,175,55,.14);background:linear-gradient(180deg,rgba(212,175,55,.06),rgba(212,175,55,.03));color:#f6efd9;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25);}
+    .btn:active{transform:translateY(1px)}
+    .btn-download{background:linear-gradient(180deg,#d4af37,#b8860b);color:#070705;border:none}
+    .btn-preview{background:transparent;color:#e9e6e2;border:1px solid rgba(233,230,226,.06)}
+    footer{margin-top:28px;color:#9f8f6c;font-size:13px;text-align:center}
+    .overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,2,2,.7),rgba(2,2,2,.9));display:flex;align-items:center;justify-content:center;z-index:999;}
+    .panel{background:linear-gradient(180deg,#060606,#0d0d0d);border:1px solid rgba(212,175,55,.08);padding:28px;border-radius:12px;width:92%;max-width:420px;text-align:center}
+    .panel h2{color:#f7f4f0;margin-bottom:12px}
+    .panel p{color:#cdbfa2;margin-bottom:16px}
+    .input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.06);background:transparent;color:#fff;margin-bottom:12px}
+    .small{font-size:12px;color:#9f8f6c}
+    @media(max-width:520px){.thumb{width:100px;height:60px}.grid{grid-template-columns:1fr}.brand h1{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TZ</div>
+        <div>
+          <h1>张洲 Film — Wedding Delivery</h1>
+          <div class="meta">无广告 · 缩略图 + 下载 · 电影感黑金</div>
+        </div>
+      </div>
+      <div class="meta">交付页面 · 密码访问：wedding2025</div>
+    </header>
+    <main>
+      <section class="grid" id="grid"></section>
+    </main>
+    <footer>© 张洲 Film · 保留所有权利</footer>
+  </div>
+  <div class="overlay" id="overlay">
+    <div class="panel">
+      <h2>受保护的交付页面</h2>
+      <p>请输入你收到的访问密码来查看影片并下载。</p>
+      <input id="pwinput" class="input" type="password" placeholder="输入访问密码">
+      <button id="pwbtn" class="btn btn-download" style="width:100%">进入</button>
+      <p class="small">如有问题请联系你的摄影师。</p>
+    </div>
+  </div>
+  <script>
+    const PASSWORD_ENABLED = true;
+    const PASSWORD = 'wedding2025';
+    const VIDEO_ITEMS = [
+      {
+        title: '婚礼全片',
+        date: '2025-10-27',
+        thumb: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop',
+        download: 'https://drive.google.com/uc?export=download&id=126GX-VCPihG7fVDGk9aiHHNUCR76YV4K'
+      }
+    ];
+    function createCard(item){
+      const div=document.createElement('div');
+      div.className='card';
+      const thumb=document.createElement('div');
+      thumb.className='thumb';
+      thumb.style.backgroundImage=`url('${item.thumb.replace(/'/g,"\\'")}')`;
+      const info=document.createElement('div');
+      info.className='info';
+      info.innerHTML=`<div class="title">${item.title}</div><div class="date">${item.date}</div>`;
+      const actions=document.createElement('div');
+      actions.className='actions';
+      const preview=document.createElement('a');
+      preview.href=item.download;
+      preview.className='btn btn-preview';
+      preview.target='_blank';
+      preview.rel='noopener';
+      preview.textContent='打开/预览';
+      const dl=document.createElement('a');
+      dl.href=item.download;
+      dl.className='btn btn-download';
+      dl.setAttribute('download','');
+      dl.textContent='下载影片';
+      actions.appendChild(preview);
+      actions.appendChild(dl);
+      div.appendChild(thumb);
+      div.appendChild(info);
+      div.appendChild(actions);
+      return div;
+    }
+    function renderGrid(){
+      const grid=document.getElementById('grid');
+      grid.innerHTML='';
+      for(const it of VIDEO_ITEMS){grid.appendChild(createCard(it));}
+    }
+    function checkPassword(pw){return pw===PASSWORD;}
+    document.addEventListener('DOMContentLoaded',()=>{
+      renderGrid();
+      const overlay=document.getElementById('overlay');
+      const pwinput=document.getElementById('pwinput');
+      const pwbtn=document.getElementById('pwbtn');
+      if(PASSWORD_ENABLED){
+        overlay.style.display='flex';
+        pwinput.focus();
+        function attempt(){
+          const val=pwinput.value.trim();
+          if(checkPassword(val)){overlay.style.display='none';}else{pwinput.value='';pwinput.placeholder='密码错误，请重试';pwinput.focus();}}
+        pwbtn.addEventListener('click',attempt);
+        pwinput.addEventListener('keydown',(e)=>{if(e.key==='Enter') attempt();});
+      }
+    });
+  </script>
+</body>
+</html>
